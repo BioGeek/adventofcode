@@ -7,16 +7,16 @@ def navigate(instructions: str) -> int:  # type: ignore
     for action, value in parse(instructions):
         match action:
             case "E":
-                (x, y) = turtle.position()
+                x, y = turtle.position()
                 turtle.setposition(x + value, y)
             case "W":
-                (x, y) = turtle.position()
+                x, y = turtle.position()
                 turtle.setposition(x - value, y)
             case "N":
-                (x, y) = turtle.position()
+                x, y = turtle.position()
                 turtle.setposition(x, y + value)
             case "S":
-                (x, y) = turtle.position()
+                x, y = turtle.position()
                 turtle.setposition(x, y - value)
             case "L":
                 turtle.left(value)

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import nox
 
-locations = "2017", "2018", "2019", "2020", "2021", "2022", "2023", "noxfile.py"
+locations = *sorted(str(p) for p in Path().glob("20[0-9][0-9]")), "noxfile.py"
 
 
 @nox.session(python="3.10")

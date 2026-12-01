@@ -20,12 +20,14 @@ repos:
     hooks:
     -   id: isort
         name: isort
-        entry: isort 2017 2018 2019 2020 2021 2022
+        # No paths here: pre-commit passes every Python file, so new years are
+        # picked up automatically.
+        entry: isort
         language: system
         types: [python]
     -   id: black
         name: black
-        entry: black --target-version=py310 2017 2018 2019 2020 2021 2022 noxfile.py
+        entry: black --target-version=py310
         language: system
         types: [python]
     -   id: flake8
@@ -35,6 +37,15 @@ repos:
         types: [python]
     -   id: mypy
         name: mypy
-        entry: mypy --show-traceback
+        # Every year has its own dayNN.py, so checking files from several years
+        # in one run fails with "Duplicate module named ...". Run mypy once per
+        # directory instead.
+        entry: >-
+          bash -c 'rc=0;
+          for d in $(dirname -- "$@" | sort -u); do
+          files=(); for f in "$@"; do [ "$(dirname -- "$f")" = "$d" ] && files+=("$f"); done;
+          mypy --show-traceback "${files[@]}" || rc=1;
+          done; exit $rc' --
         language: system
         types: [python]
+        require_serial: true

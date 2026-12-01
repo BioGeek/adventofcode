@@ -45,7 +45,7 @@ def letters():
 
 
 names = letters()
-graph = {}
+graph: dict[str, list["Node"]] = {}
 
 
 class Node:

@@ -30,7 +30,7 @@ def longest_path(graph, start, path=None):
     path = path + [start]
     if isinstance(start, list):
         start = start[0]
-    print(f"{start = }")
+    print(f"start = {start!r}")
     for node in graph[start]:
         if node not in path:
             deepest_node, max_depth, max_path = longest_path(graph, node, path)
