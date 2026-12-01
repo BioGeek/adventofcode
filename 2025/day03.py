@@ -19,10 +19,10 @@ def static_friction(bank):
 
 def main(part=1):
     with open("2025/data/day03.txt") as f:
-        data = f.read()
+        ratings = f.read()
     if part == 1:
-        return sum(joltage(bank) for bank in data.splitlines())
-    return sum(static_friction(bank) for bank in data.splitlines())
+        return sum(joltage(bank) for bank in ratings.splitlines())
+    return sum(static_friction(bank) for bank in ratings.splitlines())
 
 
 if __name__ == "__main__":
