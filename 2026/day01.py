@@ -2,16 +2,14 @@ import math
 from collections import Counter
 
 
-def three_most_common(IDs):
-    return math.prod(
-        int(id_) for id_, count in Counter(IDs.splitlines()).most_common(3)
-    )
+def three_most_common(IDs: str) -> int:
+    return math.prod(int(id_) for id_, _ in Counter(IDs.splitlines()).most_common(3))
 
 
-def three_least_common(IDs):
+def three_least_common(IDs: str) -> int:
     return math.prod(
         int(id_)
-        for id_, count in sorted(
+        for id_, _ in sorted(
             Counter(IDs.splitlines()).most_common(), key=lambda x: x[1]
         )[:3]
     )
