@@ -1,4 +1,4 @@
-.PHONY: install clean clear_cache tests
+.PHONY: install clean clear_cache tests answers
 
 #################################################################################
 # COMMANDS                                                                      #
@@ -25,6 +25,10 @@ clean:
 ## Run tests
 tests:
 	pytest -v --exitfirst
+
+## Add your accepted answers from adventofcode.com to tests/expected.json (needs AOC_SESSION)
+answers:
+	python3 scripts/fetch_answers.py
 
 
 #################################################################################

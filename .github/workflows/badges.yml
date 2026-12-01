@@ -125,7 +125,11 @@ jobs:
           starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2015)'             # Regular expression that finds the content of the stars badge in your file.
           daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2015)'  # Regular expression that finds the content of the days completed badge in your file.
 
+      - run: python3 scripts/fetch_answers.py      # adds newly solved puzzles' answers to tests/expected.json
+        env:
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+
       - uses: stefanzweifel/git-auto-commit-action@v4     # Step that pushes these local changes back to your github repo
         with:
-          commit_message: Update badges
-          file_pattern: README.md
+          commit_message: Update badges and expected answers
+          file_pattern: README.md tests/expected.json
