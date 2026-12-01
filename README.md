@@ -27,18 +27,38 @@ make tests     # pytest
 Solutions live in one folder per year (`2025/day01.py`, ...) with puzzle input in
 `<year>/data/dayNN.txt`. Each solution has a `main(part=1)` function that returns the answer.
 
-## Starting a new year
+### Session cookie
 
-Linting, formatting, type checking and tests find year folders automatically, so a new
-year only needs:
+The scripts below talk to adventofcode.com as you, using your session cookie: log in, open
+your browser's developer tools and copy the value of the `session` cookie. Either export it
+as `AOC_SESSION` or save it in `~/.config/aocd/token`. The scheduled workflow reads it from
+the `AOC_SESSION` repository secret. When the cookie expires the scripts say so; update it
+in both places.
 
-1. Create the folder and the first day, e.g. copy the previous year's `day01.py` to
-   `2027/day01.py`. Put your puzzle input in `2027/data/day01.txt`.
-2. Add a row for the year at the top of the badge table above (copy an existing row,
-   change the year in both `year=` parts and reset both counts to `0`).
-3. Add a step for the year to `.github/workflows/badges.yml` (copy an existing
-   `joblo2213/aoc-badges-action` step and change the year in `year:`, `starsRegex` and
-   `daysCompletedRegex`). The workflow then fills in the counts every day from 1–25 December.
-4. Once you have the answers, add them to `tests/expected.json` under the year so
-   `make tests` checks them. Parts you haven't solved yet can be listed in
-   `tests/known_incomplete_solutions.json` to skip them.
+## Solving a puzzle
+
+1. `make day` creates today's `<year>/dayNN.py` from [`scripts/template.py`](scripts/template.py),
+   downloads your input to `<year>/data/dayNN.txt` and, on the first day of a new year, adds
+   the year to the badge table above. Use `make day YEAR=2026 DAY=2` for another day.
+   Existing files are left alone.
+2. Fill in `part1` and `part2`, put the example from the puzzle in `data` under
+   `if __name__ == "__main__":` with its expected results, and run
+   `uv run python <year>/dayNN.py`.
+3. After submitting, `make answers` adds the answers adventofcode.com accepted to
+   `tests/expected.json`, so `make tests` checks them from then on. Answers already there are
+   never changed.
+
+If a part's solution doesn't produce the accepted answer yet (too slow, say), list it in
+`tests/known_incomplete_solutions.json` to skip its test.
+
+## Automation
+
+- **Tests** ([`main.yml`](.github/workflows/main.yml)) runs the pre-commit hooks and the tests
+  on every push.
+- **Update AoC Badges** ([`badges.yml`](.github/workflows/badges.yml)) runs every day from 1
+  to 25 December at 05:19 UTC, and on demand with `gh workflow run badges.yml`. It updates
+  the badge table for every year (`make badges` does the same locally) and adds the answers
+  of newly solved puzzles to `tests/expected.json` (`make answers`), then commits both.
+
+A new year needs no setup: linting, formatting, type checking, tests and the workflows all
+find year folders and badge rows automatically.

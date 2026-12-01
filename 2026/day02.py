@@ -11,7 +11,7 @@ def part2(document):
 
 
 def main(part: int = 1) -> int:
-    with open("2026/data/day01.txt") as f:
+    with open("2026/data/day02.txt") as f:
         document = f.read()
     if part == 1:
         return part1(document)

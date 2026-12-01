@@ -1,135 +1,26 @@
 name: Update AoC Badges
 on:
-  schedule:                                      # run workflow based on schedule
-    - cron: '19 5 1-25 12 *'                      # from the 1. December till 25. December every day at 5:19am (avoid load at full hours)
+  schedule:
+    # Every day from 1 to 25 December at 05:19 UTC, shortly after puzzles unlock
+    # at 05:00 UTC (and off the full hour, when the AoC servers are busiest).
+    - cron: '19 5 1-25 12 *'
 
-  workflow_dispatch:                             # allow to manually start the workflow
+  workflow_dispatch:  # allow starting the workflow by hand
 
-# push:                                          # (disabled) run on push, be carefull with this setting
-                                                 # as the workflow should only be triggered at a rate lower than
-                                                 # 4 times a hour to keep traffic on aoc site low
+# Don't run this on push: Advent of Code asks to keep automated requests rare.
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      AOC_SESSION: ${{ secrets.AOC_SESSION }}
     steps:
-      - uses: actions/checkout@v3                # clones your repo
+      - uses: actions/checkout@v5
 
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2026                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2026)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2026)'  # Regular expression that finds the content of the days completed badge in your file.
+      # Both scripts use only the standard library, so no setup is needed.
+      - run: python3 scripts/update_badges.py   # badge table in README.md, for every year
+      - run: python3 scripts/fetch_answers.py   # answers of newly solved puzzles
 
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2025                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2025)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2025)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2024                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2024)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2024)'  # Regular expression that finds the content of the days completed badge in your file.
-
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2023                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2023)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2023)'  # Regular expression that finds the content of the days completed badge in your file.
-
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2022                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2022)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2022)'  # Regular expression that finds the content of the days completed badge in your file.
-
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2021                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2021)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2021)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2020                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2020)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2020)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2019                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2019)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2019)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2018                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2018)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2018)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2017                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2017)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2017)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2016                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2016)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2016)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - uses: joblo2213/aoc-badges-action@v3
-        with:
-          userid: 23810                          # your user id, see setup on how to obtain
-          session: ${{ secrets.AOC_SESSION }}    # secret containing session code, see setup on how to obtain
-          year: 2015                                                                                     # The year for which stats should be retrieved
-          file: 'README.md'                                                                              # The file that contains the badges
-          starsRegex: '(?<=https:\/\/img\.shields\.io\/badge\/stars%20⭐-)[0-9]+(?=-yellow&year=2015)'             # Regular expression that finds the content of the stars badge in your file.
-          daysCompletedRegex: '(?<=https:\/\/img\.shields\.io\/badge\/days%20completed-)[0-9]+(?=-red&year=2015)'  # Regular expression that finds the content of the days completed badge in your file.
-
-      - run: python3 scripts/fetch_answers.py      # adds newly solved puzzles' answers to tests/expected.json
-        env:
-          AOC_SESSION: ${{ secrets.AOC_SESSION }}
-
-      - uses: stefanzweifel/git-auto-commit-action@v4     # Step that pushes these local changes back to your github repo
+      - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: Update badges and expected answers
           file_pattern: README.md tests/expected.json

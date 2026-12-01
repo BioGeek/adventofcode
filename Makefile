@@ -1,4 +1,4 @@
-.PHONY: install clean clear_cache tests answers
+.PHONY: install lint clean tests day answers badges
 
 #################################################################################
 # COMMANDS                                                                      #
@@ -7,11 +7,11 @@
 ## Install Python Dependencies
 install:
 	uv sync --dev
-	pre-commit install
+	uv run pre-commit install
 
 ## Run pre-commit on all files
 lint:
-	pre-commit run --all-files
+	uv run pre-commit run --all-files
 
 ## Delete all compiled Python files
 clean:
@@ -24,11 +24,19 @@ clean:
 
 ## Run tests
 tests:
-	pytest -v --exitfirst
+	uv run pytest -v --exitfirst
 
-## Add your accepted answers from adventofcode.com to tests/expected.json (needs AOC_SESSION)
+## Start today's puzzle: solution file from the template plus your input (or YEAR=2026 DAY=2)
+day:
+	python3 scripts/new_day.py $(YEAR) $(DAY)
+
+## Add your accepted answers from adventofcode.com to tests/expected.json
 answers:
 	python3 scripts/fetch_answers.py
+
+## Update the badge table in README.md with your stars
+badges:
+	python3 scripts/update_badges.py
 
 
 #################################################################################

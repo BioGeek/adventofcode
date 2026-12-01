@@ -28,6 +28,13 @@ build-backend = "setuptools.build_meta"
 [tool.isort]
 profile = "black"
 
+[tool.flake8]
+# Read by flake8 through the Flake8-pyproject plugin.
+select = ["B", "C", "E", "F", "I", "W"]
+ignore = ["E203", "E501", "W503"]
+max-complexity = 10
+max-line-length = 100
+
 [tool.black]
 target_version = ['py310']
 exclude = '''
@@ -54,6 +61,7 @@ dev = [
     "flake8>=7.3.0",
     "flake8-bugbear>=25.11.29",
     "flake8-isort>=7.0.0",
+    "flake8-pyproject>=1.2.4",
     "isort>=7.0.0",
     "mypy>=1.19.0",
     "nox>=2025.11.12",
