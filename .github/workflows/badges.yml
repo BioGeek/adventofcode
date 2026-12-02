@@ -1,9 +1,12 @@
 name: Update AoC Badges
 on:
   schedule:
-    # Every day from 1 to 25 December at 05:19 UTC, shortly after puzzles unlock
-    # at 05:00 UTC (and off the full hour, when the AoC servers are busiest).
-    - cron: '19 5 1-25 12 *'
+    # Every day from 1 to 25 December at 22:41 UTC (23:41 in Belgium): late in
+    # the evening, so the badges include what was solved that day, and still
+    # before the next puzzle unlocks at 05:00 UTC. Off the full hour, when the
+    # AoC servers are busiest and GitHub drops scheduled runs. The site sync
+    # (biogeek.github.io's update-aoc.yml) reads this README at 23:17 UTC.
+    - cron: '41 22 1-25 12 *'
 
   workflow_dispatch:  # allow starting the workflow by hand
 

@@ -56,9 +56,10 @@ If a part's solution doesn't produce the accepted answer yet (too slow, say), li
 - **Tests** ([`main.yml`](.github/workflows/main.yml)) runs the pre-commit hooks and the tests
   on every push.
 - **Update AoC Badges** ([`badges.yml`](.github/workflows/badges.yml)) runs every day from 1
-  to 25 December at 05:19 UTC, and on demand with `gh workflow run badges.yml`. It updates
-  the badge table for every year (`make badges` does the same locally) and adds the answers
-  of newly solved puzzles to `tests/expected.json` (`make answers`), then commits both.
+  to 25 December at 22:41 UTC, late in the evening so it includes that day's stars, and on
+  demand with `gh workflow run badges.yml`. It updates the badge table for every year
+  (`make badges` does the same locally) and adds the answers of newly solved puzzles to
+  `tests/expected.json` (`make answers`), then commits both.
 
 A new year needs no setup: linting, formatting, type checking, tests and the workflows all
 find year folders and badge rows automatically.
