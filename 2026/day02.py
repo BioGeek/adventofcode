@@ -49,7 +49,7 @@ if __name__ == "__main__":
     )
 
     assert follow("obbvb") == 16
-    assert follow("roygbv") == 11, follow("roygbv")
+    assert follow("roygbv") == 11
     assert follow("vbgyor") == 30
     assert follow("vvvvvv") == 35
 
