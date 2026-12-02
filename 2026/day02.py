@@ -8,19 +8,18 @@ def waypoints():
     return cycle(COLOURS)
 
 
-def follow(program: str, start=0) -> int:
-    # print(f"lengtgh program: {len(program)}")
+def follow(program: str) -> int:
     iter_program = iter(program)
     point = next(iter_program)
     for index, waypoint in enumerate(waypoints()):
         if point == waypoint:
-            # print(f"found {point} at index {index}")
             if index == 0:
                 continue
             try:
                 point = next(iter_program)
             except StopIteration:
                 return index
+    raise AssertionError("waypoints() is infinite")
 
 
 def rearrange(program: str) -> str:

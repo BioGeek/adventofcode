@@ -14,6 +14,9 @@ repos:
     -   id: check-yaml
     -   id: check-toml
     -   id: end-of-file-fixer
+        # Puzzle inputs are stored without a trailing newline (see
+        # scripts/new_day.py); don't add one back.
+        exclude: ^\d{4}/data/
     -   id: trailing-whitespace
 
 -   repo: local

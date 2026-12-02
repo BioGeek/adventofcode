@@ -56,7 +56,8 @@ def main() -> None:
     else:
         puzzle_input = aoc.get(f"/{year}/day/{day}/input")
         data.parent.mkdir(exist_ok=True)
-        data.write_text(puzzle_input)
+        # Puzzle inputs end in a newline; drop it so the file holds just the input.
+        data.write_text(puzzle_input.rstrip("\n"))
         print(f"Downloaded your input to {data.relative_to(aoc.ROOT)}.")
 
     if update_badges.add_year(year):
