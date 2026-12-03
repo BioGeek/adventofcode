@@ -3,7 +3,7 @@ My [Advent Of Code](https://adventofcode.com/) solutions in Python.
 
 | Year | days completed | stars collected   |
 |---|---|---|
-| 2026 | ![](https://img.shields.io/badge/days%20completed-1-red&year=2026) | ![](https://img.shields.io/badge/stars%20⭐-2-yellow&year=2026) |
+| 2026 | ![](https://img.shields.io/badge/days%20completed-2-red&year=2026) | ![](https://img.shields.io/badge/stars%20⭐-4-yellow&year=2026) |
 | 2025 | ![](https://img.shields.io/badge/days%20completed-2-red&year=2025) | ![](https://img.shields.io/badge/stars%20⭐-5-yellow&year=2025) |
 | 2024 | ![](https://img.shields.io/badge/days%20completed-5-red&year=2024) | ![](https://img.shields.io/badge/stars%20⭐-10-yellow&year=2024) |
 | 2023 | ![](https://img.shields.io/badge/days%20completed-2-red&year=2023) | ![](https://img.shields.io/badge/stars%20⭐-5-yellow&year=2023) |
